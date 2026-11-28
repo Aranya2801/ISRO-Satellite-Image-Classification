@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satclass"
+version = "0.3.0"
+description = "Land-cover classification of Sentinel-2 / EuroSAT tiles with small CNNs trained from scratch"
+authors = [{ name = "Aranya Ghosh" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["torch>=2.1", "numpy>=1.24", "pillow>=10.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+analysis = ["matplotlib>=3.7"]
+dev = ["pytest>=7.4", "matplotlib>=3.7"]
+
+[project.scripts]
+satclass-train = "satclass.train:main"
+satclass-predict = "satclass.predict:main"
+
+[tool.setuptools]
+packages = ["satclass"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

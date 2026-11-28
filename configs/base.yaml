@@ -1,0 +1,22 @@
+# Main configuration. Every key can be overridden on the command line,
+# e.g.  python -m satclass.train --config configs/base.yaml --aug none
+data: data/eurosat_rgb.npz
+out: runs
+
+model: resnet-se        # simplecnn | resnet | resnet-se | resnet-wide
+aug: d4+                # none | flip | d4 | d4+ | robust
+                        # d4+    = D4 + reflect-crop + light jitter
+                        # robust = d4+ plus noise/blur/brightness on half the batch
+rgb_indices: false      # append ExG / VARI / GLI as extra input channels
+train_frac: 1.0         # fraction of the training split (class-balanced)
+
+epochs: 15
+batch_size: 128
+lr: 0.1                 # SGD + nesterov, cosine decay, 1 warmup epoch
+momentum: 0.9
+weight_decay: 0.0005
+warmup_epochs: 1
+label_smoothing: 0.0    # kept at 0 so the calibration numbers mean something
+
+seed: 0
+threads: 2

@@ -1,0 +1,31 @@
+{
+  "name": "main_resnet-se_d4plus",
+  "data": "data/eurosat_rgb.npz",
+  "out": "runs",
+  "model": "resnet-se",
+  "aug": "d4+",
+  "rgb_indices": false,
+  "train_frac": 1.0,
+  "epochs": 12,
+  "batch_size": 128,
+  "lr": 0.1,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "warmup_epochs": 1,
+  "label_smoothing": 0.0,
+  "seed": 0,
+  "threads": 1,
+  "params": 1259654,
+  "n_train": 21600,
+  "mean": [
+    0.344,
+    0.3799,
+    0.4077
+  ],
+  "std": [
+    0.2028,
+    0.1369,
+    0.1155
+  ],
+  "test_oa": 0.9604
+}
